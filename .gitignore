@@ -1,0 +1,5 @@
+build/
+Generated/
+Payload/
+*.xcodeproj
+*.ipa

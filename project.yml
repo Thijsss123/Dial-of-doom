@@ -1,0 +1,26 @@
+name: DialOfDoom
+options:
+  bundleIdPrefix: app.dialofdoom
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  DialOfDoom:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Dial of Doom
+        CFBundleDevelopmentRegion: nl
+        NSAlarmKitUsageDescription: Dial of Doom zet alarmen om je op geheime momenten te bellen.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.dialofdoom.phone
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"

@@ -1,0 +1,32 @@
+name: Bouw iPhone-app
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test de belmomenten
+        run: swiftc App/Planner.swift Tests/main.swift -o /tmp/tests && /tmp/tests
+      - name: Maak het Xcode-project
+        run: brew install xcodegen && xcodegen generate
+      - name: Bouw zonder handtekening
+        run: >
+          xcodebuild -project DialOfDoom.xcodeproj -scheme DialOfDoom
+          -configuration Release -destination 'generic/platform=iOS'
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Maak de IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/DialOfDoom.app Payload/
+          test -f Payload/DialOfDoom.app/ring.wav
+          zip -qry DialOfDoom.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DialOfDoom
+          path: DialOfDoom.ipa
+          if-no-files-found: error
